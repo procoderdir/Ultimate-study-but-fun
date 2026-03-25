@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Fun Study Game</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: linear-gradient(to bottom right, purple, black);
+      color: white;
+      text-align: center;
+      padding: 20px;
+    }
+    input {
+      padding: 8px;
+      margin: 5px;
+    }
+    button {
+      padding: 10px;
+      margin: 5px;
+      font-size: 16px;
+    }
+    .card {
+      background: #222;
+      padding: 20px;
+      margin-top: 20px;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🎮 Fun Study Game</h1>
+
+<!-- Topic Generator -->
+<input id="topic" placeholder="Enter topic (like gravity)">
+<button onclick="generate()">Generate</button>
+
+<h3>OR make your own card 👇</h3>
+
+<input id="qInput" placeholder="Question">
+<input id="aInput" placeholder="Answer">
+<button onclick="addCard()">Add Card</button>
+
+<div id="stats">
+  <p>⭐ XP: <span id="xp">0</span></p>
+  <p>🔥 Streak: <span id="streak">0</span></p>
+</div>
+
+<div class="card" id="card" style="display:none;">
+  <h2 id="question"></h2>
+  <p id="answer" style="display:none;"></p>
+
+  <button onclick="reveal()">👀 Reveal</button>
+  <br>
+  <button onclick="answer(true)">✅ Got it</button>
+  <button onclick="answer(false)">❌ Missed</button>
+</div>
+
+<script>
+let cards = [];
+let index = 0;
+let xp = 0;
+let streak = 0;
+
+function generate() {
+  const topic = document.getElementById("topic").value;
+  if (!topic) return alert("Enter a topic");
+
+  cards = [
+    { q: `What is ${topic}?`, a: `Explain ${topic} in your own words.` },
+    { q: `Why is ${topic} important?`, a: `Explain why ${topic} matters.` },
+    { q: `Give an example of ${topic}`, a: `Think of a real example.` },
+    { q: `How does ${topic} work?`, a: `Describe how it works.` },
+    { q: `What is a key fact about ${topic}?`, a: `State an important fact.` },
+  ];
+
+  startGame();
+}
+
+function addCard() {
+  const q = document.getElementById("qInput").value;
+  const a = document.getElementById("aInput").value;
+
+  if (!q || !a) return alert("Fill both fields");
+
+  cards.push({ q, a });
+
+  document.getElementById("qInput").value = "";
+  document.getElementById("aInput").value = "";
+
+  alert("Card added!");
+}
+
+function startGame() {
+  index = 0;
+  xp = 0;
+  streak = 0;
+
+  if (cards.length === 0) return alert("No cards yet!");
+
+  document.getElementById("card").style.display = "block";
+  showCard();
+}
+
+function showCard() {
+  const card = cards[index];
+  document.getElementById("question").innerText = card.q;
+  document.getElementById("answer").innerText = card.a;
+  document.getElementById("answer").style.display = "none";
+}
+
+function reveal() {
+  document.getElementById("answer").style.display = "block";
+}
+
+function answer(correct) {
+  if (correct) {
+    xp += 10;
+    streak++;
+  } else {
+    streak = 0;
+  }
+
+  document.getElementById("xp").innerText = xp;
+  document.getElementById("streak").innerText = streak;
+
+  index++;
+
+  if (index < cards.length) {
+    showCard();
+  } else {
+    alert("Done! 🎉");
+  }
+}
+</script>
+
+</body>
+</html>
